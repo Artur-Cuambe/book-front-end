@@ -712,7 +712,7 @@
       const markedText = currentMarkedText.value // Texto que foi marcado pelo usuário
       console.log('Texto marcado para anotação:', markedText)
 
-      const resp = await fetch(`http://localhost:3000/annotations/${bookId}`, {
+      const resp = await fetch(`https://arturapi.mabulomidia.com/annotations/${bookId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -837,13 +837,13 @@
       loadFontSizePreference()
       loadDarkModePreference() // Carregar preferência de modo escuro
 
-      book.value = await safeFetch(`http://localhost:3000/books/${bookId}`)
+      book.value = await safeFetch(`https://arturapi.mabulomidia.com/books/${bookId}`)
       if (!book.value) {
         console.error('Não foi possível carregar os metadados do livro')
         return
       }
 
-      epub.value = ePub(`http://localhost:3000${book.value.file}`)
+      epub.value = ePub(`https://arturapi.mabulomidia.com${book.value.file}`)
       coverUrl.value = await extractCover(epub.value)
 
       rendition.value = epub.value.renderTo(viewer.value, {
@@ -882,7 +882,7 @@
       totalPagesCalculated.value = true
 
       const progress = await safeFetch(
-        `http://localhost:3000/progress/${bookId}`,
+        `https://arturapi.mabulomidia.com/progress/${bookId}`,
       )
       if (progress?.cfi) {
         await rendition.value.display(progress.cfi)
@@ -890,7 +890,7 @@
 
       rendition.value.on('relocated', location => {
         if (location?.start?.cfi) {
-          fetch(`http://localhost:3000/progress/${bookId}`, {
+          fetch(`https://arturapi.mabulomidia.com/progress/${bookId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ cfi: location.start.cfi }),
@@ -902,7 +902,7 @@
       })
 
       const remoteAnnotations = await safeFetch(
-        `http://localhost:3000/annotations/${bookId}`,
+        `https://arturapi.mabulomidia.com/annotations/${bookId}`,
       )
       annotations.value = remoteAnnotations || []
 
